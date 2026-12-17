@@ -1,0 +1,416 @@
+/* Sticky 필터 바 */
+.sticky-filter-wrapper {
+  position: sticky;
+  top: 72px;
+  margin-top: 144px;
+  left: 0;
+  width: 100%;
+  background-color: var(--black-color);
+  z-index: 900;
+  padding: 16px 40px;
+}
+
+.filter-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 1. Date Tag Button */
+.date-filter-box {
+  position: relative;
+  display: inline-block;
+}
+
+.date-tag-btn {
+  background: #262626;
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: var(--font-syne);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.date-tag-btn:hover {
+  border-color: var(--text-main);
+}
+
+.calendar-popup {
+  display: none;
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background: #1f1f1f;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.calendar-popup.show {
+  display: block;
+}
+
+.calendar-popup input[type="date"] {
+  background: var(--bg-color);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: var(--font-syne);
+  color-scheme: dark;
+}
+
+/* 2. Type Buttons */
+.type-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.type-btn {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: none;
+  font-family: var(--font-syne);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.type-btn.party.active {
+  background-color: var(--yellow);
+  color: var(--black-color);
+}
+
+.type-btn.festival.active {
+  background-color: var(--orange);
+  color: var(--black-color);
+}
+
+.type-btn:hover {
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.type-btn:not(.active) {
+  background-color: var(--text-main) !important;
+  color: var(--black-color) !important;
+}
+
+/* 3. Genre Buttons */
+.genre-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.genre-filter-group.hide {
+  display: none;
+}
+
+.genre-btn {
+  padding: 6px 14px;
+  border-radius: 16px;
+  border: none;
+  font-family: var(--font-syne);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.genre-btn[data-genre="techno"].active { background: var(--techno); color: var(--black-color); }
+.genre-btn[data-genre="house"].active { background: var(--hd); color: var(--black-color); }
+.genre-btn[data-genre="hiphop"].active { background: var(--hr); color: var(--black-color); }
+.genre-btn[data-genre="edm"].active { background: var(--ec); color: var(--black-color); }
+.genre-btn[data-genre="bass"].active { background: var(--bu); color: var(--black-color); }
+.genre-btn[data-genre="trance"].active { background: var(--tp); color: var(--black-color); }
+
+.genre-btn:not(.active) {
+  background: #333333;
+  color: #888888;
+}
+
+.genre-btn:hover {
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Main Events Layout */
+.events-main-container {
+  max-width: 1200px;
+  margin: 100px auto 100px;
+  padding: 0 10px;
+}
+
+.date-group {
+  max-width: 800px;
+  margin-bottom: 50px;
+}
+
+.group-date-header {
+  font-family: var(--font-plus);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main);
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 24px;
+}
+
+.event-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.event-card {
+  display: flex;
+  align-items: center;
+  background: #171717;
+  border-radius: 10px;
+  padding: 16px 24px;
+  gap: 24px;
+  border: 1px solid transparent;
+  transition: border-color 0.3s ease;
+  width: 100%;
+  overflow: hidden;
+}
+
+.event-card:hover {
+  border-color: var(--mint-color);
+}
+
+.card-thumb {
+  width: 120px;
+  height: 90px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #262626;
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-title {
+  font-family: var(--font-plus);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.genre-tag {
+  font-family: var(--font-syne);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+  color: var(--black-color);
+  white-space: nowrap;
+}
+
+.tag-techno { background: var(--techno); }
+.tag-house { background: var(--hd); }
+.tag-hiphop { background: var(--hr); }
+.tag-edm { background: var(--ec); }
+.tag-bass { background: var(--bu); }
+.tag-trance { background: var(--tp); }
+
+.card-venue {
+  font-family: var(--font-plus);
+  font-size: 14px;
+  font-weight: 80;
+  color: var(--text-main);
+  opacity: 0.7;
+  cursor: pointer; 
+  transition: color 0.2s ease; 
+}
+
+.card-venue:hover {
+  color: var(--mint-color); 
+}
+
+.venue-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.like-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-main);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.custom-heart-icon {
+  width: 28px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-heart-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: filter 0.3s ease;
+}
+
+.like-count {
+  font-family: var(--font-plus);
+  font-size: 11px;
+  opacity: 0.4;
+}
+
+.like-btn.liked .custom-heart-icon img {
+  filter: brightness(0) saturate(100%) invert(26%) sepia(93%) saturate(7483%) hue-rotate(301deg) brightness(101%) contrast(101%);
+}
+
+/* ==========================================
+   반응형 미디어 쿼리
+   ========================================== */
+
+/* 1. 태블릿 */
+@media screen and (max-width: 1279px) {
+  .sticky-filter-wrapper {
+    padding: 14px 24px;
+  }
+  .events-main-container {
+    padding: 0 24px;
+  }
+}
+
+/* 2. 모바일 일반 (767px 이하) */
+@media screen and (max-width: 767px) {
+  .sticky-filter-wrapper {
+    top: 88px;
+    margin-top: 0px;
+    padding: 12px 16px;
+  }
+
+  .filter-container {
+    gap: 8px;
+  }
+
+  .events-main-container {
+    margin: 115px auto 60px;
+    padding: 0 16px;
+  }
+
+  .date-group {
+    margin-bottom: 36px;
+  }
+}
+
+/* 3. 소형 스마트폰 */
+@media screen and (max-width: 540px) {
+  .date-tag-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+
+  .type-filter-group {
+    gap: 6px;
+  }
+
+  .type-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .genre-filter-group {
+    gap: 6px;
+  }
+
+  .genre-btn {
+    padding: 4px 10px;
+    font-size: 10px;
+  }
+
+  /* 날짜 헤더 축소 */
+  .group-date-header {
+    font-size: 16px;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  .event-card-list {
+    gap: 12px;
+  }
+
+  /* 이벤트 카드 전체 컴팩트화 */
+  .event-card {
+    padding: 12px 14px;
+    gap: 12px;
+    border-radius: 8px;
+  }
+
+  .card-thumb {
+    width: 74px;
+    height: 74px;
+    border-radius: 8px;
+  }
+
+  .card-info {
+    gap: 6px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .card-tags {
+    gap: 4px;
+  }
+
+  .genre-tag {
+    font-size: 9px;
+    padding: 2px 7px;
+  }
+
+  .card-venue {
+    font-size: 12px;
+  }
+
+  .like-count {
+    font-size: 8px;
+  }
+}
